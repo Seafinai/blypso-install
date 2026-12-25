@@ -27,7 +27,7 @@ param(
     [switch]$NoUpdate,
     [switch]$AutoUpdate,
     # Download from a mirror. The checksum still applies.
-    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.4',
+    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.5',
     # Take the archive from this file instead: the setup file brings it along. The checksum still applies.
     [string]$Archive
 )
@@ -36,8 +36,8 @@ param(
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
 
-    $version = '0.2.4'
-    $sha256 = '7b7fca83ffb4b54694ed9d2667b519c892f17489033364ab6c356fe5f16ea2dd'
+    $version = '0.2.5'
+    $sha256 = '2d75c578ce479dd2b7a268f6ba6d9c49ec80997d2b5471bc4f7698dc6e0e207a'
     $app = Join-Path $env:ProgramFiles 'Blypso Agent'
     $identity = Join-Path $app 'identity'
     $queue = Join-Path $app 'queue'
@@ -114,7 +114,10 @@ param(
         if ($Archive) { Copy-Item -LiteralPath $Archive $zip -Force }
         else {
             Write-Host "Downloading the Blypso agent $version"
-            [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+            # 0 is what Windows itself allows, TLS 1.3 included. Adding 1.2 to that would leave only 1.2.
+            if ([int][Net.ServicePointManager]::SecurityProtocol -ne 0) {
+                [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+            }
             Invoke-WebRequest "$BaseUrl/blypso-agent-$version-windows-amd64.zip" -OutFile $zip -UseBasicParsing
         }
         if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $sha256) {

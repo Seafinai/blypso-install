@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs the Blypso agent on a Linux machine with systemd.
 #
-#   { echo 'set -- --server https://HOST:8443 --ca-sha256 FINGERPRINT --token TOKEN'; curl -fsSL --proto '=https' https://raw.githubusercontent.com/Seafinai/blypso-install/main/agent.sh; } | sudo sh
+#   { echo 'set -- --server https://HOST:8443 --ca-sha256 FINGERPRINT --token TOKEN'; curl -fsSL --proto '=https' --retry 3 https://raw.githubusercontent.com/Seafinai/blypso-install/main/agent.sh; } | sudo sh
 #
 # Blypso shows the whole line, with your server's values, under Install agent. The
 # settings go in as text, so the token is in no process list and in no sudo log.
@@ -28,10 +28,10 @@
 #   --archive FILE       take the archive from this file, as the server's installer does (the checksum still applies)
 set -eu
 
-version='0.2.4'
-sha256_amd64='2b53462198af660d2e4f813d51037b73e0aeab199ba3afe0c9c22b361db70cee'
-sha256_arm64='ba62be79029d360063fa60716e44e1d1832971fb4b766c3e7c45bff634729c32'
-base_url='https://github.com/Seafinai/blypso-install/releases/download/v0.2.4'
+version='0.2.5'
+sha256_amd64='01edc9c999bd110d9d49423b69d963c16f658fc16c7b680748b9dfae3b66a3c8'
+sha256_arm64='7a63e6766b752645dd1b8f79b48caa7b998fe6c059bfc797df10a5291f7374ae'
+base_url='https://github.com/Seafinai/blypso-install/releases/download/v0.2.5'
 
 app=/opt/blypso-agent
 etc=/etc/blypso-agent

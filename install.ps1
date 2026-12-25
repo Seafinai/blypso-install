@@ -21,17 +21,17 @@ param(
     [ValidateRange(0, 65535)][int]$GatewayPort = 0,
     # Don't open the two ports in Windows Firewall. An update leaves the firewall as it is.
     [switch]$NoFirewall,
-    # Don't install the agent on this computer. An update never adds one.
+    # Don't install the agent on this computer, or don't update it. An update never adds one.
     [switch]$NoAgent,
     # Download from a mirror. The checksum still applies.
-    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.4'
+    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.5'
 )
 
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
-    $version = '0.2.4'
-    $sha256 = '560d8f7b374ff73b000cd215498b0f53e2f93450881e0514c329a4be2537e8d7'
+    $version = '0.2.5'
+    $sha256 = '4c705c64ba7604c2f36b57f9fd811ba19731ec66645c5517d4bc6c1e89c6afe9'
 
     $me = New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())
     if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -55,7 +55,10 @@ param(
     try {
         New-Item $work -ItemType Directory | Out-Null
         Write-Host "Downloading Blypso $version"
-        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        # 0 is what Windows itself allows, TLS 1.3 included. Adding 1.2 to that would leave only 1.2.
+        if ([int][Net.ServicePointManager]::SecurityProtocol -ne 0) {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        }
         $setup = Join-Path $work 'blypso-setup.exe'
         Invoke-WebRequest "$BaseUrl/blypso-server-$version-windows-x64.exe" -OutFile $setup -UseBasicParsing
         if ((Get-FileHash $setup -Algorithm SHA256).Hash -ne $sha256) {
@@ -78,6 +81,8 @@ param(
         Write-Host 'Blypso is running.'
         $why = Select-String -LiteralPath $log -Pattern 'The agent was not installed on this computer: .+$' -ErrorAction SilentlyContinue | Select-Object -Last 1
         if ($why) { Write-Host "$($why.Matches[0].Value) To try again, use Install agent in Blypso." }
+        $why = Select-String -LiteralPath $log -Pattern "Agent update failed: .+" -ErrorAction SilentlyContinue | Select-Object -Last 1
+        if ($why) { Write-Host $why.Matches[0].Value }
         $result = Join-Path $env:ProgramData 'Blypso\setup-result.txt'
         $link, $fingerprint, $key = Get-Content -LiteralPath $result
         Remove-Item -LiteralPath $result -Force

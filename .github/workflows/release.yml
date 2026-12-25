@@ -2,7 +2,7 @@
 name: release
 on:
   push:
-    branches: [main]
+    branches: [next]
     paths: [SHA256SUMS, .github/workflows/release.yml]
 permissions:
   contents: write
@@ -16,9 +16,9 @@ jobs:
           set -eu
           mkdir out
           cp files/*.zip files/*.tar.gz files/*[0-9].exe install.ps1 install.sh agent.ps1 agent.sh SHA256SUMS out/
-          cat files/blypso-server-0.2.4-windows-x64.exe.part* > out/blypso-server-0.2.4-windows-x64.exe
+          cat files/blypso-server-0.2.5-windows-x64.exe.part* > out/blypso-server-0.2.5-windows-x64.exe
           (cd out && sha256sum -c SHA256SUMS)
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v0.2.4 out/* --title 0.2.4 --notes "Blypso 0.2.4"
+        run: gh release create v0.2.5 out/* --title 0.2.5 --prerelease --target next --notes "Blypso 0.2.5, for testing"

@@ -1,10 +1,10 @@
 #!/bin/sh
 # Installs the Blypso server on Linux, or updates it: Ubuntu, Debian, Red Hat, Rocky or AlmaLinux, x86-64.
 #
-#   curl -fsSL --proto '=https' https://raw.githubusercontent.com/Seafinai/blypso-install/main/install.sh | sudo sh
+#   curl -fsSL --proto '=https' --retry 3 https://raw.githubusercontent.com/Seafinai/blypso-install/main/install.sh | sudo sh
 #
 # With your own settings:
-#   curl -fsSL --proto '=https' https://raw.githubusercontent.com/Seafinai/blypso-install/main/install.sh | sudo sh -s -- --address monitor.example.com
+#   curl -fsSL --proto '=https' --retry 3 https://raw.githubusercontent.com/Seafinai/blypso-install/main/install.sh | sudo sh -s -- --address monitor.example.com
 #
 # What it does: downloads one archive, checks it against the SHA-256 written below, and
 # sets up four services, each with an account of its own without rights, and the agent
@@ -19,13 +19,13 @@
 #   --web-port N         port for browsers (default 8440)
 #   --gateway-port N     port for agents (default 8443)
 #   --no-firewall        don't open the two ports in firewalld or ufw
-#   --no-agent           don't install the agent on this computer. An update never adds one
+#   --no-agent           don't install the agent on this computer, or don't update it. An update never adds one
 #   --base-url URL       download from a mirror (the checksum still applies)
 set -eu
 
-version='0.2.4'
-sha256='b39f7669c3cd3bbb6f072f320121d34c94798ec0614ffb4186167124a2052bc5'
-base_url='https://github.com/Seafinai/blypso-install/releases/download/v0.2.4'
+version='0.2.5'
+sha256='758050d6933b89c5ac2a1f6c3c1c5067e4296f088cf791cc265e0fd35634f2d4'
+base_url='https://github.com/Seafinai/blypso-install/releases/download/v0.2.5'
 versions=/opt/blypso/versions
 
 say() { printf '%s\n' "$*"; }
