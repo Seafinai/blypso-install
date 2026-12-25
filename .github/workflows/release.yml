@@ -1,0 +1,24 @@
+# Puts the setup files together, checks them and publishes them as a release.
+name: release
+on:
+  push:
+    branches: [main]
+    paths: [SHA256SUMS, .github/workflows/release.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put together and check
+        run: |
+          set -eu
+          mkdir out
+          cp files/*.zip files/*.tar.gz files/*[0-9].exe install.ps1 install.sh agent.ps1 agent.sh SHA256SUMS out/
+          cat files/blypso-server-0.2.4-windows-x64.exe.part* > out/blypso-server-0.2.4-windows-x64.exe
+          (cd out && sha256sum -c SHA256SUMS)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.2.4 out/* --title 0.2.4 --notes "Blypso 0.2.4"
