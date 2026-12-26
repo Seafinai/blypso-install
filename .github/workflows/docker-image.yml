@@ -1,0 +1,24 @@
+# Temporary, for testing: puts a Docker image that was built and checked elsewhere on the public registry.
+name: docker test image
+on:
+  push:
+    branches: [claude/project-thread-gcfgns]
+    paths: ['image/**']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check, load and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(cat image/VERSION)
+          (cd image && sha256sum -c SHA256SUMS)
+          cat image/image.tar.gz.part* | docker load
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "ghcr.io/seafinai/blypso:$version"

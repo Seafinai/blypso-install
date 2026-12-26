@@ -1,1 +1,1 @@
-The temporary test files are gone. This branch can be deleted.
+Temporary: carries Blypso test images to the public registry. Not a release.
