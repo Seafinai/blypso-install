@@ -1,0 +1,21 @@
+{
+ "kind": "server",
+ "version": "0.2.6",
+ "date": "2026-12-26",
+ "files": {
+  "windows-x64": {
+   "name": "blypso-server-0.2.6-windows-x64.exe",
+   "sha256": "92a867fc3685b84ef49d17719b7327db9355c92429f9d47b579562561692fb01",
+   "size": 111080467
+  },
+  "linux-amd64": {
+   "name": "blypso-server-0.2.6-linux-amd64.tar.gz",
+   "sha256": "611a2312739430a9212dcd29de825dfc5a5a2a12a2e2ef285f416e3dd6dbf82b",
+   "size": 83360013
+  }
+ },
+ "notes": [
+  "Test version: Update button on Linux servers, hourly checks, early download."
+ ],
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.6"
+}

@@ -27,7 +27,7 @@ param(
     [switch]$NoUpdate,
     [switch]$AutoUpdate,
     # Download from a mirror. The checksum still applies.
-    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.5',
+    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/test',
     # Take the archive from this file instead: the setup file brings it along. The checksum still applies.
     [string]$Archive
 )
@@ -36,8 +36,8 @@ param(
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
 
-    $version = '0.2.5'
-    $sha256 = '2d75c578ce479dd2b7a268f6ba6d9c49ec80997d2b5471bc4f7698dc6e0e207a'
+    $version = '0.2.6'
+    $sha256 = 'b348659ef8c937809a5d8c65d2c7b028ae704343d437f49dd1ae19b22a080323'
     $app = Join-Path $env:ProgramFiles 'Blypso Agent'
     $identity = Join-Path $app 'identity'
     $queue = Join-Path $app 'queue'

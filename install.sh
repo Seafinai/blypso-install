@@ -23,9 +23,9 @@
 #   --base-url URL       download from a mirror (the checksum still applies)
 set -eu
 
-version='0.2.5'
-sha256='758050d6933b89c5ac2a1f6c3c1c5067e4296f088cf791cc265e0fd35634f2d4'
-base_url='https://github.com/Seafinai/blypso-install/releases/download/v0.2.5'
+version='0.2.6'
+sha256='611a2312739430a9212dcd29de825dfc5a5a2a12a2e2ef285f416e3dd6dbf82b'
+base_url='https://github.com/Seafinai/blypso-install/releases/download/v0.2.6'
 versions=/opt/blypso/versions
 
 say() { printf '%s\n' "$*"; }
