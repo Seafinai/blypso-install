@@ -24,14 +24,14 @@ param(
     # Don't install the agent on this computer, or don't update it. An update never adds one.
     [switch]$NoAgent,
     # Download from a mirror. The checksum still applies.
-    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.11'
+    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.12'
 )
 
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
-    $version = '0.2.11'
-    $sha256 = '1df47b496ec9b574bfa71b3e2f8dd1bd3119d0a101b6ea3e6b0f00ed4d38923d'
+    $version = '0.2.12'
+    $sha256 = '7ae08673b5cf96fafe6c64aff90c74392b0f605118792601f403eeac3053fd57'
 
     $me = New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())
     if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -103,6 +103,8 @@ param(
             & (Join-Path $env:ProgramFiles 'Blypso\blypso.cmd') recovery-key
             if ($LASTEXITCODE -ne 0) { Write-Host '  Run "C:\Program Files\Blypso\blypso.cmd" recovery-key to see it.' }
         }
+        Write-Host ''
+        Write-Host 'Free and open source (Apache License 2.0). Provided as is, without warranty.'
     }
     catch {
         throw "Blypso: $($_.Exception.Message) The log is $log"

@@ -36,8 +36,8 @@ param(
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
 
-    $version = '0.2.11'
-    $sha256 = '7269ed53f86ca4c0f500e3d400015a6160a9d23d8d4272143edae05bdc620ae9'
+    $version = '0.2.12'
+    $sha256 = '137981a0c1791510d3f83a0d896ec7fb00c7c22f7f758d8fd1852593c2259e1c'
     $app = Join-Path $env:ProgramFiles 'Blypso Agent'
     $identity = Join-Path $app 'identity'
     $queue = Join-Path $app 'queue'
@@ -123,7 +123,10 @@ param(
         if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $sha256) {
             throw 'the download is not the file this script expects, so nothing was installed.'
         }
-        Expand-Archive $zip "$work\files" -Force
+        # Not Expand-Archive: its progress bar ignores the setting above and fails without a console window.
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        if (Test-Path "$work\files") { Remove-Item "$work\files" -Recurse -Force }
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip, "$work\files")
 
         New-Item "$app\bin", $identity, $queue, $update -ItemType Directory -Force | Out-Null
         $running = Get-Service $installer.Name -ErrorAction SilentlyContinue

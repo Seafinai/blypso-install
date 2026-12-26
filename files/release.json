@@ -1,21 +1,21 @@
 {
  "kind": "server",
- "version": "0.2.11",
+ "version": "0.2.12",
  "date": "2026-12-26",
  "files": {
   "windows-x64": {
-   "name": "blypso-server-0.2.11-windows-x64.exe",
-   "sha256": "1df47b496ec9b574bfa71b3e2f8dd1bd3119d0a101b6ea3e6b0f00ed4d38923d",
-   "size": 114399842
+   "name": "blypso-server-0.2.12-windows-x64.exe",
+   "sha256": "7ae08673b5cf96fafe6c64aff90c74392b0f605118792601f403eeac3053fd57",
+   "size": 114406079
   },
   "docker": {
    "name": "docker.sh",
-   "sha256": "e7def70abc2694ee91f5326299cc3f7e75b0e2007ff9cc9d64a6467c4dbe4677",
-   "size": 25793
+   "sha256": "55a1634ffa61c3b5919bc534b3600a0487f30f97518b9c77fcea840666bda812",
+   "size": 25870
   }
  },
  "notes": [
-  "Test version: every chart in its own card, quieter charts and shorter headers, search with Ctrl K, times in your own time zone, a new radio panel and Platform health details."
+  "Test version: trust the server certificate from Settings and add an address to it, Software shows one line for each program on each server, and the Windows agent installs with no console window."
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.11"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.12"
 }
