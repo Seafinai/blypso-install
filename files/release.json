@@ -1,21 +1,21 @@
 {
  "kind": "server",
- "version": "0.2.8",
+ "version": "0.2.10",
  "date": "2026-12-26",
  "files": {
   "windows-x64": {
-   "name": "blypso-server-0.2.8-windows-x64.exe",
-   "sha256": "ef3765fdf1e377ac9f9fb694bc52d9330c671b9b10be68cf4f7dadfffb057a71",
-   "size": 114342660
+   "name": "blypso-server-0.2.10-windows-x64.exe",
+   "sha256": "3a7d442a25f6b1b058df2297325f848d8c091d9e3a7686b59088de9bcb48e731",
+   "size": 114357499
   },
   "docker": {
    "name": "docker.sh",
-   "sha256": "f931a436fe84c14d551b0f78b9f51da31170a7db51d3ae5457128c3cbc0a76b2",
-   "size": 24368
+   "sha256": "c3bd5f83192fe26cfc673674f3cae831a263019354f18f5c70c9d9acc5cd2f6e",
+   "size": 25793
   }
  },
  "notes": [
-  "Test version: the Update button starts on Windows and shows progress."
+  "Test version: clearer certificate warnings, snooze wording, the radio stations list, and one version number for the server and its agents."
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.8"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.10"
 }

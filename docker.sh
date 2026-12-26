@@ -7,8 +7,10 @@
 # It writes compose.yaml and .env to the folder blypso in your home folder and starts them.
 
 set -eu
-VERSION='0.2.8'
+VERSION='0.2.10'
 IMAGE='ghcr.io/seafinai/blypso'
+IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.10/blypso-docker-0.2.10-amd64.tar.gz'       # empty: the image comes from its registry
+IMAGE_SHA256='f9d18f5555d4c388e667ca242b9078c8b5e6ad44223825390d145858cfe09b76'
 
 say() { printf '%s\n' "$*"; }
 die() { printf '\n%s\n' "$*" >&2; exit 1; }
@@ -333,8 +335,13 @@ ahead() {
 
 update() {
     tell downloading ''
-    if ! to=$(fetch 2>update/error); then
-        tell failed '' downloading "$(cat update/error) Nothing was changed."
+    code=0
+    to=$(fetch 2>update/error) || code=$?
+    if [ "$code" != 0 ]; then
+        cat update/error >&2       # all of it for the log, one line for the page
+        why="The update couldn't start."
+        [ "$code" != 1 ] || why=$(tail -n 1 update/error)
+        tell failed '' downloading "$why Nothing was changed."
         return
     fi
     [ -n "$to" ] || { rm -f "$STATUS"; return; }
@@ -458,6 +465,23 @@ set_up_updater() {
     BLYPSO_ASK_FOLDER=./update/ask BLYPSO_STATUS_FOLDER=./update/status
 }
 
+# The image from the release page, where a release has it there. Its SHA-256 is in this script, which is
+# what the release's signature covers.
+get_image() {
+    [ -n "$IMAGE_FILE" ] && [ "$BLYPSO_IMAGE:$BLYPSO_VERSION" = "$IMAGE:$VERSION" ] &&
+        ! $DOCKER image inspect "$IMAGE:$VERSION" >/dev/null 2>&1 || return 0
+    say 'Downloading Blypso.'
+    curl -fsSL --retry 3 -o "$DIR/image.part" "$IMAGE_FILE" ||
+        die 'Blypso could not be downloaded, so nothing was changed.'
+    if command -v sha256sum >/dev/null 2>&1; then sum=$(sha256sum < "$DIR/image.part"); else sum=$(shasum -a 256 < "$DIR/image.part"); fi
+    [ "${sum%% *}" = "$IMAGE_SHA256" ] || {
+        rm -f "$DIR/image.part"
+        die 'The download is not the file this version was made with, so nothing was changed.'
+    }
+    $DOCKER load --quiet < "$DIR/image.part" >/dev/null || die 'Docker could not load Blypso, so nothing was changed.'
+    rm -f "$DIR/image.part"
+}
+
 # The agent for this computer itself: an ordinary service on it, like on every other host. No container gets
 # anything for it. A new install only; after that it updates itself like the others. BLYPSO_AGENT=no leaves it out.
 add_agent() {
@@ -530,6 +554,7 @@ main() {
     TZ=$(time_zone "$(setting TZ)")     # stored times are local ones, so it stays as it was
     names='BLYPSO_IMAGE BLYPSO_VERSION BLYPSO_ADDRESS BLYPSO_HOSTNAME BLYPSO_NAMES BLYPSO_WEB_PORT BLYPSO_GATEWAY_PORT TZ BLYPSO_UPDATE_SOURCE BLYPSO_UPDATE_ASK BLYPSO_UPDATE_STATUS BLYPSO_ASK_FOLDER BLYPSO_STATUS_FOLDER'
 
+    get_image
     set_up_updater
     # Other lines in .env stay; these are written again each time.
     {
