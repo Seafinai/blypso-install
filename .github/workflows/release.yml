@@ -15,16 +15,15 @@ jobs:
         run: |
           set -eu
           mkdir out
-          cp files/*.zip files/*.tar.gz files/*[0-9].exe files/release.json files/release.json.sig install.ps1 install.sh agent.ps1 agent.sh SHA256SUMS out/
-          cat files/blypso-server-0.2.6-windows-x64.exe.part* > out/blypso-server-0.2.6-windows-x64.exe
-          cat files/blypso-server-0.2.6-linux-amd64.tar.gz.part* > out/blypso-server-0.2.6-linux-amd64.tar.gz
+          cp files/*.zip files/*.tar.gz files/*[0-9].exe files/*.json files/*.sig install.ps1 agent.ps1 agent.sh docker.sh SHA256SUMS out/
+          cat files/blypso-server-0.2.7-windows-x64.exe.part* > out/blypso-server-0.2.7-windows-x64.exe
           (cd out && sha256sum -c SHA256SUMS)
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh release create v0.2.6 out/* --title 0.2.6 --prerelease --target next --notes "Blypso 0.2.6, for testing"
+          gh release create v0.2.7 out/* --title 0.2.7 --prerelease --target next --notes "Blypso 0.2.7, for testing"
           # "test" is the fixed tag that test servers look at for updates. It moves to each new test version.
           gh release delete test --yes --cleanup-tag || true
-          gh release create test out/* --title "test (0.2.6)" --prerelease --target next --notes "Newest test version of Blypso: 0.2.6"
+          gh release create test out/* --title "test (0.2.7)" --prerelease --target next --notes "Newest test version of Blypso: 0.2.7"
