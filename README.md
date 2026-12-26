@@ -29,3 +29,11 @@ in Blypso, which makes the line with your server's address and a token.
 
 Each script checks its download against a SHA-256 written in it. `SHA256SUMS` in a release
 lists every file.
+
+## License
+
+Blypso is free and open source under the [Apache License 2.0](LICENSE). You may use, change and share it, also commercially.
+
+It comes "as is", without warranty. A monitoring tool can miss a problem or report it late, so don't make it your only safeguard where a miss could cause serious harm.
+
+The names Blypso and Seafin and their logos are not covered by the license. Parts made by others keep their own licenses.
