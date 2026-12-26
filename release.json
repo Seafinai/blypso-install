@@ -1,0 +1,21 @@
+{
+ "kind": "server",
+ "version": "0.2.8",
+ "date": "2026-12-26",
+ "files": {
+  "windows-x64": {
+   "name": "blypso-server-0.2.8-windows-x64.exe",
+   "sha256": "ef3765fdf1e377ac9f9fb694bc52d9330c671b9b10be68cf4f7dadfffb057a71",
+   "size": 114342660
+  },
+  "docker": {
+   "name": "docker.sh",
+   "sha256": "f931a436fe84c14d551b0f78b9f51da31170a7db51d3ae5457128c3cbc0a76b2",
+   "size": 24368
+  }
+ },
+ "notes": [
+  "Test version: the Update button starts on Windows and shows progress."
+ ],
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.8"
+}

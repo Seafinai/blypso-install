@@ -1,0 +1,27 @@
+{
+ "kind": "agent",
+ "version": "0.2.8",
+ "date": "2026-12-26",
+ "files": {
+  "linux-amd64": {
+   "name": "blypso-agent-0.2.8-linux-amd64.tar.gz",
+   "sha256": "8ded9f620b63b157bb39f1fd47c30240882d5fb1c5912be717c86cecca60aef3",
+   "size": 2623765
+  },
+  "linux-arm64": {
+   "name": "blypso-agent-0.2.8-linux-arm64.tar.gz",
+   "sha256": "dfd40477ac3d48bffedc70499baba5877879473f449555094b5c682d2710ba0f",
+   "size": 2271583
+  },
+  "windows-amd64": {
+   "name": "blypso-agent-0.2.8-windows-amd64.zip",
+   "sha256": "b41ea965962f1a9d4b1712d80fef2c4faaa0a61819c9923dec885017131fb0e5",
+   "size": 2052156
+  },
+  "windows-amd64-setup": {
+   "name": "blypso-agent-setup-0.2.8.exe",
+   "sha256": "9344a217d068154ea4de9cd5bcd3099539c2676cfb76d85d2331fe0a1d864322",
+   "size": 5671897
+  }
+ }
+}
