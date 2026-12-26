@@ -1,0 +1,16 @@
+{
+ "kind": "server",
+ "version": "0.2.9",
+ "date": "2026-12-26",
+ "files": {
+  "docker": {
+   "name": "docker.sh",
+   "sha256": "d9f2235502e8f80ce00764dfc005b1d5cdc6c6f13dbbcf8af81336a0d82f1bd9",
+   "size": 25583
+  }
+ },
+ "notes": [
+  "Test version: tries the Update button. Docker only; Windows follows."
+ ],
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/test"
+}
