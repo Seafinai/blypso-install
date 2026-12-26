@@ -24,14 +24,14 @@ param(
     # Don't install the agent on this computer, or don't update it. An update never adds one.
     [switch]$NoAgent,
     # Download from a mirror. The checksum still applies.
-    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.7'
+    [string]$BaseUrl = 'https://github.com/Seafinai/blypso-install/releases/download/v0.2.8'
 )
 
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
-    $version = '0.2.7'
-    $sha256 = '2a8b8a8937ab7cf92eef9d421d10c82830ce186c4d46ac04f7889f78b336cbcf'
+    $version = '0.2.8'
+    $sha256 = 'ef3765fdf1e377ac9f9fb694bc52d9330c671b9b10be68cf4f7dadfffb057a71'
 
     $me = New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())
     if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {

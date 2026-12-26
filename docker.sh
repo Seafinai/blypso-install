@@ -7,7 +7,7 @@
 # It writes compose.yaml and .env to the folder blypso in your home folder and starts them.
 
 set -eu
-VERSION='0.2.7'
+VERSION='0.2.8'
 IMAGE='ghcr.io/seafinai/blypso'
 
 say() { printf '%s\n' "$*"; }

@@ -1,21 +1,21 @@
 {
  "kind": "server",
- "version": "0.2.7",
+ "version": "0.2.8",
  "date": "2026-12-26",
  "files": {
   "windows-x64": {
-   "name": "blypso-server-0.2.7-windows-x64.exe",
-   "sha256": "2a8b8a8937ab7cf92eef9d421d10c82830ce186c4d46ac04f7889f78b336cbcf",
-   "size": 114312851
+   "name": "blypso-server-0.2.8-windows-x64.exe",
+   "sha256": "ef3765fdf1e377ac9f9fb694bc52d9330c671b9b10be68cf4f7dadfffb057a71",
+   "size": 114342660
   },
   "docker": {
    "name": "docker.sh",
-   "sha256": "a502448c632151db53ccfe2a97804845bc001dc39381dfab9e82102f36dd9880",
+   "sha256": "f931a436fe84c14d551b0f78b9f51da31170a7db51d3ae5457128c3cbc0a76b2",
    "size": 24368
   }
  },
  "notes": [
-  "Test version: Executive's animated scenes; Update button for Docker."
+  "Test version: the Update button starts on Windows and shows progress."
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.7"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.8"
 }
