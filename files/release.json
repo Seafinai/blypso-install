@@ -1,21 +1,21 @@
 {
  "kind": "server",
- "version": "0.2.10",
+ "version": "0.2.11",
  "date": "2026-12-26",
  "files": {
   "windows-x64": {
-   "name": "blypso-server-0.2.10-windows-x64.exe",
-   "sha256": "3a7d442a25f6b1b058df2297325f848d8c091d9e3a7686b59088de9bcb48e731",
-   "size": 114357499
+   "name": "blypso-server-0.2.11-windows-x64.exe",
+   "sha256": "1df47b496ec9b574bfa71b3e2f8dd1bd3119d0a101b6ea3e6b0f00ed4d38923d",
+   "size": 114399842
   },
   "docker": {
    "name": "docker.sh",
-   "sha256": "c3bd5f83192fe26cfc673674f3cae831a263019354f18f5c70c9d9acc5cd2f6e",
+   "sha256": "e7def70abc2694ee91f5326299cc3f7e75b0e2007ff9cc9d64a6467c4dbe4677",
    "size": 25793
   }
  },
  "notes": [
-  "Test version: clearer certificate warnings, snooze wording, the radio stations list, and one version number for the server and its agents."
+  "Test version: every chart in its own card, quieter charts and shorter headers, search with Ctrl K, times in your own time zone, a new radio panel and Platform health details."
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.10"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.11"
 }
