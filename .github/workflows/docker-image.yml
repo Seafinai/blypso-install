@@ -1,24 +1,25 @@
-# Temporary, for testing: puts a Docker image that was built and checked elsewhere on the public registry.
-name: docker test image
+# Temporary, for testing: puts files that were built, checked and signed elsewhere onto releases.
+name: docker test files
 on:
   push:
     branches: [claude/project-thread-gcfgns]
-    paths: ['image/**']
+    paths: ['image/**', 'signed/**', '.github/workflows/docker-image.yml']
 permissions:
-  contents: read
-  packages: write
+  contents: write
 jobs:
-  push:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check, load and push
+      - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           version=$(cat image/VERSION)
           (cd image && sha256sum -c SHA256SUMS)
-          cat image/image.tar.gz.part* | docker load
-          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push "ghcr.io/seafinai/blypso:$version"
+          asset=blypso-docker-$version-amd64.tar.gz
+          cat image/image.tar.gz.part* > "$asset"
+          gh release view "docker-v$version" >/dev/null 2>&1 || gh release create "docker-v$version" "$asset" \
+            --target "$GITHUB_SHA" --prerelease --latest=false --title "Docker $version (test)" --notes 'Test only.'
+          [ ! -f signed/release.json ] || gh release upload test signed/release.json signed/release.json.sig signed/docker.sh --clobber
