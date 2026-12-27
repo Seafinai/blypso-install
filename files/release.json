@@ -1,21 +1,21 @@
 {
  "kind": "server",
- "version": "0.2.13",
+ "version": "0.2.14",
  "date": "2026-12-27",
  "files": {
   "windows-x64": {
-   "name": "blypso-server-0.2.13-windows-x64.exe",
-   "sha256": "2660b7dd94d5d2cd30acfa0f92fd99dee54a80b5c6a098209a6d6acf838593ab",
-   "size": 115180907
+   "name": "blypso-server-0.2.14-windows-x64.exe",
+   "sha256": "208f8fa93759ad8e17178f561ab8c8807472044f8457b4109200bc17f5a138a9",
+   "size": 115121671
   },
   "docker": {
    "name": "docker.sh",
-   "sha256": "255f54c9bb7387a84820f0d62080d4e4b3b733a347c35a025baf15455f7eb588",
+   "sha256": "8c5960b46f3dfc99f056e4bd4f645429c5fe57770636bf469723f7c44146d7f5",
    "size": 25870
   }
  },
  "notes": [
-  "Test version: network devices read with SNMP (switches, firewalls, printers), each alert channel takes all alerts or critical ones only, and smaller page titles."
+  "Test version: fixes for SNMP devices (readings return after a device restarts SNMP, a device that blocks ping shows a dash, no false error) and for the recovery email of a file share."
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.13"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.14"
 }

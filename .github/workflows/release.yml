@@ -16,7 +16,7 @@ jobs:
           set -eu
           mkdir out
           cp files/*.zip files/*.tar.gz files/*[0-9].exe files/*.json files/*.sig install.ps1 agent.ps1 agent.sh docker.sh SHA256SUMS out/
-          cat files/blypso-server-0.2.13-windows-x64.exe.part* > out/blypso-server-0.2.13-windows-x64.exe
+          cat files/blypso-server-0.2.14-windows-x64.exe.part* > out/blypso-server-0.2.14-windows-x64.exe
           (cd out && sha256sum -c SHA256SUMS)
       - name: Publish
         env:
@@ -25,10 +25,10 @@ jobs:
           set -eu
           # The Docker image is a release of its own: docker.sh downloads it from there.
           mkdir image-out
-          cat image/blypso-docker-0.2.13-amd64.tar.gz.part* > image-out/blypso-docker-0.2.13-amd64.tar.gz
-          echo "f39692c0ffcc2007d9f4c2f91c8a935bba9371c5330634f243579b3655dfa67b  image-out/blypso-docker-0.2.13-amd64.tar.gz" | sha256sum -c
-          gh release create docker-v0.2.13 image-out/* --title "Docker 0.2.13 (test)" --prerelease --target next --notes "Blypso 0.2.13 image for Docker, for testing"
-          gh release create v0.2.13 out/* --title 0.2.13 --prerelease --target next --notes "Blypso 0.2.13, for testing"
+          cat image/blypso-docker-0.2.14-amd64.tar.gz.part* > image-out/blypso-docker-0.2.14-amd64.tar.gz
+          echo "80845ef66688655e85597b882450f4b1044937619d8515677fdabe8b4658d789  image-out/blypso-docker-0.2.14-amd64.tar.gz" | sha256sum -c
+          gh release create docker-v0.2.14 image-out/* --title "Docker 0.2.14 (test)" --prerelease --target next --notes "Blypso 0.2.14 image for Docker, for testing"
+          gh release create v0.2.14 out/* --title 0.2.14 --prerelease --target next --notes "Blypso 0.2.14, for testing"
           # "test" is the fixed tag that test servers look at for updates. It moves to each new test version.
           gh release delete test --yes --cleanup-tag || true
-          gh release create test out/* --title "test (0.2.13)" --prerelease --target next --notes "Newest test version of Blypso: 0.2.13"
+          gh release create test out/* --title "test (0.2.14)" --prerelease --target next --notes "Newest test version of Blypso: 0.2.14"
