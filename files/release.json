@@ -1,23 +1,23 @@
 {
  "kind": "server",
- "version": "0.2.16",
+ "version": "0.2.17",
  "date": "2026-12-28",
  "files": {
   "windows-x64": {
-   "name": "blypso-server-0.2.16-windows-x64.exe",
-   "sha256": "305fb2f49ee73103f85c4396def3156049542387e2eba074ba68ffdbe765056d",
-   "size": 115891985
+   "name": "blypso-server-0.2.17-windows-x64.exe",
+   "sha256": "4a5d09e3ba49843717d34742ab58f0664c166eb9d8eb8e1d777248b4fc6d3dfd",
+   "size": 115900212
   },
   "docker": {
    "name": "docker.sh",
-   "sha256": "3b547ce56f83ab73bc8b957670eb12213b3a31b7c39ec43dbb79c667e3dee1d5",
-   "size": 25870
+   "sha256": "5a220101be1787eef37504078f31a123be418e0bf31d5c01fd87531a02f5b92c",
+   "size": 25863
   }
  },
  "notes": [
-  "Audit log: who changed what, under Settings.",
-  "Printer and port alerts say what is wrong.",
-  "The Update button is always there."
+  "An update that goes back now says so plainly.",
+  "SNMP Test checks what you typed, and alerts name SNMP timeouts.",
+  "Blypso is now licensed under the GNU AGPL v3."
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.16"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.17"
 }

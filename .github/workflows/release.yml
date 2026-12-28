@@ -29,15 +29,18 @@ jobs:
         run: |
           set -eu
           V=$(cat VERSION)
+          # NOTES, when there is one, goes under each release's line.
+          N=""
+          if [ -f NOTES ]; then N=$'\n\n'"$(cat NOTES)"; fi
           # The Docker image is a release of its own: docker.sh downloads it from there. It is never "latest".
           if [ "$(cat CHANNEL)" = release ]; then
-            gh release create docker-v$V image-out/* --title "Docker $V" --latest=false --target next --notes "Blypso $V image for Docker"
+            gh release create docker-v$V image-out/* --title "Docker $V" --latest=false --target next --notes "Blypso $V image for Docker$N"
             # Installed servers read release.json from the latest release.
-            gh release create v$V out/* --title "$V" --latest --target next --notes "Blypso $V"
+            gh release create v$V out/* --title "$V" --latest --target next --notes "Blypso $V$N"
           else
-            gh release create docker-v$V image-out/* --title "Docker $V (test)" --prerelease --latest=false --target next --notes "Blypso $V image for Docker, for testing"
-            gh release create v$V out/* --title "$V" --prerelease --latest=false --target next --notes "Blypso $V, for testing"
+            gh release create docker-v$V image-out/* --title "Docker $V (test)" --prerelease --latest=false --target next --notes "Blypso $V image for Docker, for testing$N"
+            gh release create v$V out/* --title "$V" --prerelease --latest=false --target next --notes "Blypso $V, for testing$N"
             # "test" is the fixed tag that test servers look at for updates. It moves to each new test version.
             gh release delete test --yes --cleanup-tag || true
-            gh release create test out/* --title "test ($V)" --prerelease --latest=false --target next --notes "Newest test version of Blypso: $V"
+            gh release create test out/* --title "test ($V)" --prerelease --latest=false --target next --notes "Newest test version of Blypso: $V$N"
           fi

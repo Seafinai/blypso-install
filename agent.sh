@@ -28,9 +28,9 @@
 #   --archive FILE       take the archive from this file, as the server's installer does (the checksum still applies)
 set -eu
 
-version='0.2.16'
-sha256_amd64='a26a58775a989a906066afd306f416031f22deb6ef3fe90bb96cae8f84067a2e'
-sha256_arm64='8f8765bc1b71886bc38562d69368bbc6f4f117b88c57cc03778cc2a8330b2bd5'
+version='0.2.17'
+sha256_amd64='a4ab11de884f13ed4e49c89de1b1dbdfa06431593826ca515aefd60428bf4db8'
+sha256_arm64='e05b55cde6cd610995584b24aa462b70b0b689087086b7afedc365e019bcbe56'
 base_url='https://github.com/Seafinai/blypso-install/releases/download/test'
 
 app=/opt/blypso-agent
