@@ -1,27 +1,27 @@
 {
  "kind": "agent",
- "version": "0.2.17",
+ "version": "0.2.18",
  "date": "2026-12-28",
  "files": {
   "linux-amd64": {
-   "name": "blypso-agent-0.2.17-linux-amd64.tar.gz",
-   "sha256": "a4ab11de884f13ed4e49c89de1b1dbdfa06431593826ca515aefd60428bf4db8",
-   "size": 2634314
+   "name": "blypso-agent-0.2.18-linux-amd64.tar.gz",
+   "sha256": "823c920e0793447f86af21561ff9654901cf7b3b24eac42d5ee28e218af38cfb",
+   "size": 2635136
   },
   "linux-arm64": {
-   "name": "blypso-agent-0.2.17-linux-arm64.tar.gz",
-   "sha256": "e05b55cde6cd610995584b24aa462b70b0b689087086b7afedc365e019bcbe56",
-   "size": 2285053
+   "name": "blypso-agent-0.2.18-linux-arm64.tar.gz",
+   "sha256": "bcd465a292bf207df26cad90270de60d0e21df62c819e4e4696a7ddb9da31966",
+   "size": 2285549
   },
   "windows-amd64": {
-   "name": "blypso-agent-0.2.17-windows-amd64.zip",
-   "sha256": "cbe652c2a35f215bdee2845b91c82e184f8044cd4d1fd3742e2ee7eaab58302c",
-   "size": 2060030
+   "name": "blypso-agent-0.2.18-windows-amd64.zip",
+   "sha256": "a5175cb1d4d42f9bc12d7ad5351fc52ede3d32fdec432b05a803701e3fcecfdd",
+   "size": 2060259
   },
   "windows-amd64-setup": {
-   "name": "blypso-agent-setup-0.2.17.exe",
-   "sha256": "9142b92b40af3b6d082e6f783e2b0317a4f8ba9c61263cb0ba7bb610e144f081",
-   "size": 5680063
+   "name": "blypso-agent-setup-0.2.18.exe",
+   "sha256": "07044d6d93788ec06125ba2af6ab9dd749f32b84049d8acf4c012792ce2f2657",
+   "size": 5680292
   }
  }
 }

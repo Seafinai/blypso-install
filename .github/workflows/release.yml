@@ -18,8 +18,12 @@ jobs:
           V=$(cat VERSION)
           case "$(cat CHANNEL)" in release|test) ;; *) echo "CHANNEL must be release or test"; exit 1 ;; esac
           mkdir out image-out
-          cp files/*.zip files/*.tar.gz files/*[0-9].exe files/*.json files/*.sig install.ps1 agent.ps1 agent.sh docker.sh SHA256SUMS out/
-          cat files/blypso-server-$V-windows-x64.exe.part* > out/blypso-server-$V-windows-x64.exe
+          cp files/*.zip files/*.tar.gz files/*[0-9].exe files/*.json files/*.sig agent.ps1 agent.sh docker.sh SHA256SUMS out/
+          # A release without Windows server parts is for Docker only.
+          if ls files/blypso-server-$V-windows-x64.exe.part* >/dev/null 2>&1; then
+            cat files/blypso-server-$V-windows-x64.exe.part* > out/blypso-server-$V-windows-x64.exe
+            cp install.ps1 out/
+          fi
           (cd out && sha256sum -c SHA256SUMS)
           cat image/blypso-docker-$V-amd64.tar.gz.part* > image-out/blypso-docker-$V-amd64.tar.gz
           echo "$(cat IMAGE_SHA256)  image-out/blypso-docker-$V-amd64.tar.gz" | sha256sum -c

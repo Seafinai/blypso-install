@@ -1,23 +1,19 @@
 {
  "kind": "server",
- "version": "0.2.17",
+ "version": "0.2.18",
  "date": "2026-12-28",
  "files": {
-  "windows-x64": {
-   "name": "blypso-server-0.2.17-windows-x64.exe",
-   "sha256": "4a5d09e3ba49843717d34742ab58f0664c166eb9d8eb8e1d777248b4fc6d3dfd",
-   "size": 115900212
-  },
   "docker": {
    "name": "docker.sh",
-   "sha256": "5a220101be1787eef37504078f31a123be418e0bf31d5c01fd87531a02f5b92c",
+   "sha256": "426bfb813e365f9d7839a0585948df0f42523ca45757bc2702d708eb78df629e",
    "size": 25863
   }
  },
  "notes": [
-  "An update that goes back now says so plainly.",
-  "SNMP Test checks what you typed, and alerts name SNMP timeouts.",
-  "Blypso is now licensed under the GNU AGPL v3."
+  "Scheduled jobs are read every minute and have clearer screens",
+  "Silencing one job or service leaves the others on the same server alerting",
+  "No job run is dropped when many arrive at once",
+  "Docker only: no Windows server setup file in this release"
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.17"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.18"
 }
