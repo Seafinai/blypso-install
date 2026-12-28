@@ -7,10 +7,10 @@
 # It writes compose.yaml and .env to the folder blypso in your home folder and starts them.
 
 set -eu
-VERSION='0.2.15'
+VERSION='0.2.16'
 IMAGE='ghcr.io/seafinai/blypso'
-IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.15/blypso-docker-0.2.15-amd64.tar.gz'       # empty: the image comes from its registry
-IMAGE_SHA256='75981a61ebe79caec4535419ec75fa0bf81a1094b4bb86de7d8bfe7595fba167'
+IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.16/blypso-docker-0.2.16-amd64.tar.gz'       # empty: the image comes from its registry
+IMAGE_SHA256='daedd92fa799a08be05a267ff05b72fb18523f3ba882267c4c9c677409ae62f4'
 
 say() { printf '%s\n' "$*"; }
 die() { printf '\n%s\n' "$*" >&2; exit 1; }

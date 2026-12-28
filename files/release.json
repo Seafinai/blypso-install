@@ -1,21 +1,23 @@
 {
  "kind": "server",
- "version": "0.2.15",
- "date": "2026-12-27",
+ "version": "0.2.16",
+ "date": "2026-12-28",
  "files": {
   "windows-x64": {
-   "name": "blypso-server-0.2.15-windows-x64.exe",
-   "sha256": "52b52f31225e0f2317a2d8529e395ee7d23b4e923bdd2b2d7b1ff3455631bf19",
-   "size": 115886712
+   "name": "blypso-server-0.2.16-windows-x64.exe",
+   "sha256": "305fb2f49ee73103f85c4396def3156049542387e2eba074ba68ffdbe765056d",
+   "size": 115891985
   },
   "docker": {
    "name": "docker.sh",
-   "sha256": "cce8d7ac95a080ec073c7def4444b8e43435bee95cd80089596ae59db3db3fcf",
+   "sha256": "3b547ce56f83ab73bc8b957670eb12213b3a31b7c39ec43dbb79c667e3dee1d5",
    "size": 25870
   }
  },
  "notes": [
-  "Test version: file share checks can sign in with a user name and password, on Windows and Docker."
+  "Audit log: who changed what, under Settings.",
+  "Printer and port alerts say what is wrong.",
+  "The Update button is always there."
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.15"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.16"
 }
