@@ -1,19 +1,19 @@
 {
  "kind": "server",
- "version": "0.2.18",
- "date": "2026-12-28",
+ "version": "0.2.19",
+ "date": "2026-12-29",
  "files": {
   "docker": {
    "name": "docker.sh",
-   "sha256": "426bfb813e365f9d7839a0585948df0f42523ca45757bc2702d708eb78df629e",
-   "size": 25863
+   "sha256": "7f1c981ec7cac6258dfb14c55d3ac0f691a7c6b65099d71e2cc15e8b1f38e67b",
+   "size": 28044
   }
  },
  "notes": [
-  "Scheduled jobs are read every minute and have clearer screens",
-  "Silencing one job or service leaves the others on the same server alerting",
-  "No job run is dropped when many arrive at once",
+  "Fixes alerts that said Resolved when nothing was resolved",
+  "Linux agents on Ubuntu 26.04 can update themselves again",
+  "The disk forecast no longer alerts on one big copy or install",
   "Docker only: no Windows server setup file in this release"
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.18"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.19"
 }

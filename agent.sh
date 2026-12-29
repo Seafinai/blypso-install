@@ -28,9 +28,9 @@
 #   --archive FILE       take the archive from this file, as the server's installer does (the checksum still applies)
 set -eu
 
-version='0.2.18'
-sha256_amd64='823c920e0793447f86af21561ff9654901cf7b3b24eac42d5ee28e218af38cfb'
-sha256_arm64='bcd465a292bf207df26cad90270de60d0e21df62c819e4e4696a7ddb9da31966'
+version='0.2.19'
+sha256_amd64='e158e4b7ccb8f2d0899e63b55bb5b9f2289e710acaad44f53595a460278e260f'
+sha256_arm64='48d6ad0c9fc76462319c0e5a6957888eb2a235f68b51aee2bea4433d725f45c7'
 base_url='https://github.com/Seafinai/blypso-install/releases/download/test'
 
 app=/opt/blypso-agent
@@ -148,7 +148,7 @@ main() {
     # Enough to pair with. The rest is replaced once that worked.
     install -d -m 0755 "$app" "$app/bin" "$etc" "$state"
     install -d -m 0750 -o blypso-agent-renew -g blypso-agent "$state/identity"
-    install -m 0755 "$work/files/bin/blypso-agent-helper" "$app/bin/blypso-agent-helper.new"
+    install -m 0755 "$work/files/blypso-agent-helper" "$app/bin/blypso-agent-helper.new"
 
     # Before anything of an agent that is already here is replaced: when this
     # fails, that agent keeps running, with its own settings and certificate.

@@ -7,10 +7,10 @@
 # It writes compose.yaml and .env to the folder blypso in your home folder and starts them.
 
 set -eu
-VERSION='0.2.18'
+VERSION='0.2.19'
 IMAGE='ghcr.io/seafinai/blypso'
-IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.18/blypso-docker-0.2.18-amd64.tar.gz'       # empty: the image comes from its registry
-IMAGE_SHA256='ec0e9fbb3d5f70c0a1fcfd7da60afa02df012f464378b3dd517c94ccbe286012'
+IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.19/blypso-docker-0.2.19-amd64.tar.gz'       # empty: the image comes from its registry
+IMAGE_SHA256='2fb23c5ee96d2c9909b80e10a688a1580cd3b8718662c1f97d95d66c9ec0f8cf'
 
 say() { printf '%s\n' "$*"; }
 die() { printf '\n%s\n' "$*" >&2; exit 1; }
@@ -526,6 +526,49 @@ Installing the agent on this computer."
     rm -rf "$work"
 }
 
+# What would stop Blypso later, said now. Nothing here stops the install.
+check_computer() {
+    [ -z "${BLYPSO_UPDATER_RUN:-}" ] || return 0      # nobody reads it behind the Update button
+    if [ -z "$old" ]; then
+        # The figures of docs/guide/server-size.md, for the disk that holds the data.
+        kb=$($DOCKER compose -p blypso exec -T database df -Pk /var/lib/postgresql/data </dev/null 2>/dev/null | awk 'NR == 2 { print $4 }')
+        case $kb in
+            ''|*[!0-9]*) ;;
+            *)
+                gb=$((kb / 1048576))
+                if [ "$gb" -ge 150 ]; then servers=2,000
+                elif [ "$gb" -ge 60 ]; then servers=500
+                elif [ "$gb" -ge 20 ]; then servers=100
+                else servers=''
+                fi
+                if [ -n "$servers" ]; then say "
+Disk space: $gb GB free, enough for about $servers servers."
+                else say "
+Warning: only $gb GB of disk space is free for Blypso's data. Up to 100 servers needs 20 GB."
+                fi ;;
+        esac
+        address=$(setting BLYPSO_ADDRESS)
+        case $address in
+            ''|*[!0-9.]*) ;;        # a name, which can follow the computer
+            *) say "
+Agents and browsers reach Blypso at $address. Give this computer a fixed address or a DNS name:
+if the address changes, agents lose the server." ;;
+        esac
+    fi
+    if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+        scope='' fix='sudo systemctl enable docker'
+        if $DOCKER info --format '{{.SecurityOptions}}' </dev/null 2>/dev/null | grep -q rootless; then
+            scope=--user fix='systemctl --user enable docker'
+        fi
+        if [ "$(systemctl $scope is-enabled docker.service 2>/dev/null)" = disabled ]; then say "
+Warning: Docker does not start when this computer restarts, so Blypso would stay off. To fix it: $fix"
+        fi
+    fi
+    if command -v timedatectl >/dev/null 2>&1 && [ "$(timedatectl show --property=NTPSynchronized --value 2>/dev/null)" = no ]; then say "
+Warning: this computer's clock is not synchronized, so alert times can be wrong. To fix it: sudo timedatectl set-ntp true"
+    fi
+}
+
 main() {
     find_docker
     DIR=${BLYPSO_DIR:-}
@@ -584,6 +627,7 @@ main() {
 Blypso is running."
     $DOCKER compose -p blypso exec -T app python /app/docker/run.py welcome </dev/null
     [ -n "$old" ] || add_agent
+    check_computer
     say "
 To update later, run the install command again.
 Free and open source (GNU AGPL v3). Provided as is, without warranty."
