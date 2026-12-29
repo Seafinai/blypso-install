@@ -1,19 +1,19 @@
 {
  "kind": "server",
- "version": "0.2.19",
+ "version": "0.2.20",
  "date": "2026-12-29",
  "files": {
   "docker": {
    "name": "docker.sh",
-   "sha256": "7f1c981ec7cac6258dfb14c55d3ac0f691a7c6b65099d71e2cc15e8b1f38e67b",
-   "size": 28044
+   "sha256": "93b66cbc87fdb840a00c864d815cecd390d09bc61ff23583a889401269c1a433",
+   "size": 29032
   }
  },
  "notes": [
-  "Fixes alerts that said Resolved when nothing was resolved",
-  "Linux agents on Ubuntu 26.04 can update themselves again",
-  "The disk forecast no longer alerts on one big copy or install",
+  "A smaller database, two nightly backups instead of seven, and old versions cleaned up",
+  "A limit on how many log errors are stored",
+  "Update buttons show what they are doing and how it ended",
   "Docker only: no Windows server setup file in this release"
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.19"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.20"
 }

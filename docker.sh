@@ -7,10 +7,10 @@
 # It writes compose.yaml and .env to the folder blypso in your home folder and starts them.
 
 set -eu
-VERSION='0.2.19'
+VERSION='0.2.20'
 IMAGE='ghcr.io/seafinai/blypso'
-IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.19/blypso-docker-0.2.19-amd64.tar.gz'       # empty: the image comes from its registry
-IMAGE_SHA256='2fb23c5ee96d2c9909b80e10a688a1580cd3b8718662c1f97d95d66c9ec0f8cf'
+IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.20/blypso-docker-0.2.20-amd64.tar.gz'       # empty: the image comes from its registry
+IMAGE_SHA256='9ffd39b90927797e25ea03900beb460411a1e13bd8666f38198e83d8628f52b8'
 
 say() { printf '%s\n' "$*"; }
 die() { printf '\n%s\n' "$*" >&2; exit 1; }
@@ -526,6 +526,26 @@ Installing the agent on this computer."
     rm -rf "$work"
 }
 
+app_image() {
+    id=$($DOCKER compose -p blypso ps --all --quiet app </dev/null 2>/dev/null | head -n 1)
+    [ -z "$id" ] || $DOCKER inspect -f '{{.Image}}' "$id" </dev/null 2>/dev/null || true
+}
+
+# After an update that came up healthy: the version that runs and the one before it stay, older Blypso
+# images go. Only images of Blypso's own name, and never by force, so nothing that is in use goes.
+remove_old_images() {
+    now=$(app_image)
+    [ -n "$1" ] && [ -n "$now" ] && [ "$now" != "$1" ] || return 0
+    repository=$(setting BLYPSO_IMAGE)
+    [ -n "$repository" ] || return 0
+    $DOCKER image ls --no-trunc --format '{{.ID}} {{.Repository}}:{{.Tag}}' "$repository" </dev/null 2>/dev/null |
+        while read -r id name; do
+            case $id in "$now"|"$1") continue ;; esac
+            case $name in *':<none>') name=$id ;; esac
+            $DOCKER image rm "$name" </dev/null >/dev/null 2>&1 || true
+        done
+}
+
 # What would stop Blypso later, said now. Nothing here stops the install.
 check_computer() {
     [ -z "${BLYPSO_UPDATER_RUN:-}" ] || return 0      # nobody reads it behind the Update button
@@ -536,8 +556,8 @@ check_computer() {
             ''|*[!0-9]*) ;;
             *)
                 gb=$((kb / 1048576))
-                if [ "$gb" -ge 150 ]; then servers=2,000
-                elif [ "$gb" -ge 60 ]; then servers=500
+                if [ "$gb" -ge 130 ]; then servers=2,000
+                elif [ "$gb" -ge 45 ]; then servers=500
                 elif [ "$gb" -ge 20 ]; then servers=100
                 else servers=''
                 fi
@@ -621,8 +641,10 @@ main() {
         $DOCKER compose -p blypso pull --quiet database </dev/null ||
             say 'Could not look for a newer PostgreSQL; going on with the one that is here.'
     fi
+    before=$(app_image)
     $DOCKER compose -p blypso up --detach --wait --remove-orphans </dev/null ||
         die "Blypso did not start; the reason is above. To see more: cd $DIR && $DOCKER compose logs"
+    remove_old_images "$before"
     say "
 Blypso is running."
     $DOCKER compose -p blypso exec -T app python /app/docker/run.py welcome </dev/null
