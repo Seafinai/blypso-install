@@ -1,19 +1,20 @@
 {
  "kind": "server",
- "version": "0.2.20",
- "date": "2026-12-29",
+ "version": "0.2.21",
+ "date": "2026-12-30",
  "files": {
   "docker": {
    "name": "docker.sh",
-   "sha256": "93b66cbc87fdb840a00c864d815cecd390d09bc61ff23583a889401269c1a433",
-   "size": 29032
+   "sha256": "adc91b79ae0ea50306bfb1a8d770f2ef1504d5065d1c675cddc836edaaa519e9",
+   "size": 29272
   }
  },
  "notes": [
-  "A smaller database, two nightly backups instead of seven, and old versions cleaned up",
-  "A limit on how many log errors are stored",
-  "Update buttons show what they are doing and how it ended",
+  "A warning when automatic updates stop working",
+  "A guided first setup: add a server, send a test alert",
+  "Faster Network and Executive pages with many devices",
+  "Fixes for muted alerts, closed alerts and updates on slow machines",
   "Docker only: no Windows server setup file in this release"
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.20"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.21"
 }

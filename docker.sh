@@ -7,10 +7,10 @@
 # It writes compose.yaml and .env to the folder blypso in your home folder and starts them.
 
 set -eu
-VERSION='0.2.20'
+VERSION='0.2.21'
 IMAGE='ghcr.io/seafinai/blypso'
-IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.20/blypso-docker-0.2.20-amd64.tar.gz'       # empty: the image comes from its registry
-IMAGE_SHA256='9ffd39b90927797e25ea03900beb460411a1e13bd8666f38198e83d8628f52b8'
+IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.21/blypso-docker-0.2.21-amd64.tar.gz'       # empty: the image comes from its registry
+IMAGE_SHA256='c7b366f441615b7de5cfc119e7e8dcb7054eb26cd970594d9b0711a7d0c9717b'
 
 say() { printf '%s\n' "$*"; }
 die() { printf '\n%s\n' "$*" >&2; exit 1; }
@@ -132,7 +132,9 @@ services:
   roles:
     <<: *database
     # "docker compose restart" starts everything at once, so it waits for the database itself too.
-    entrypoint: ["sh", "-c", "timeout 120 sh -c 'until pg_isready -q; do sleep 1; done'; exec psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -f /keys/database/roles.sql"]
+    # On a slow or busy machine psql can lose the connection it opens half way through the file, and the file
+    # can be run again, so it is: one try is not the reason an update fails.
+    entrypoint: ["sh", "-c", "timeout 120 sh -c 'until pg_isready -q; do sleep 1; done'; for try in 1 2 3 4 5; do psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres -f /keys/database/roles.sql && exit 0; sleep 3; done; exit 1"]
     command: []
     restart: "no"
     environment: {PGPASSFILE: /keys/database/pgpass}
