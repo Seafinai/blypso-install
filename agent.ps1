@@ -36,8 +36,8 @@ param(
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
 
-    $version = '0.2.21'
-    $sha256 = 'f7db330dadb07059adaea38f5348eeb21fade4ea82100c6c4bcd863dbc6f65b7'
+    $version = '0.2.22'
+    $sha256 = '5e7e3dccd35de65d541d3b91151ff726cee518af638d08ddb0e82073c4806a31'
     $app = Join-Path $env:ProgramFiles 'Blypso Agent'
     $identity = Join-Path $app 'identity'
     $queue = Join-Path $app 'queue'

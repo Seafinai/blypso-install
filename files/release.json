@@ -1,20 +1,20 @@
 {
  "kind": "server",
- "version": "0.2.21",
+ "version": "0.2.22",
  "date": "2026-12-30",
  "files": {
   "docker": {
    "name": "docker.sh",
-   "sha256": "adc91b79ae0ea50306bfb1a8d770f2ef1504d5065d1c675cddc836edaaa519e9",
-   "size": 29272
+   "sha256": "2fdf6c1aa8ed274fec805d171499434450a57d5c7e8ac1e4c428778d9d6e66e7",
+   "size": 32379
   }
  },
  "notes": [
-  "A warning when automatic updates stop working",
-  "A guided first setup: add a server, send a test alert",
-  "Faster Network and Executive pages with many devices",
-  "Fixes for muted alerts, closed alerts and updates on slow machines",
+  "SQL Server monitoring",
+  "Restore a backup in the browser",
+  "A disk is listed as slow only after 30 minutes over the limit",
+  "An hour to connect your first authenticator app",
   "Docker only: no Windows server setup file in this release"
  ],
- "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.21"
+ "url": "https://github.com/Seafinai/blypso-install/releases/tag/v0.2.22"
 }

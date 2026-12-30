@@ -7,10 +7,10 @@
 # It writes compose.yaml and .env to the folder blypso in your home folder and starts them.
 
 set -eu
-VERSION='0.2.21'
+VERSION='0.2.22'
 IMAGE='ghcr.io/seafinai/blypso'
-IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.21/blypso-docker-0.2.21-amd64.tar.gz'       # empty: the image comes from its registry
-IMAGE_SHA256='c7b366f441615b7de5cfc119e7e8dcb7054eb26cd970594d9b0711a7d0c9717b'
+IMAGE_FILE='https://github.com/Seafinai/blypso-install/releases/download/docker-v0.2.22/blypso-docker-0.2.22-amd64.tar.gz'       # empty: the image comes from its registry
+IMAGE_SHA256='05d14edf859074e97cf9346d6a1d20c753a539d509a7683cd962564b9cbc1642'
 
 say() { printf '%s\n' "$*"; }
 die() { printf '\n%s\n' "$*" >&2; exit 1; }
@@ -278,10 +278,11 @@ volumes:
 END_OF_FILE
     cat > "$1/updater.sh" <<'END_OF_FILE'
 #!/bin/sh
-# Blypso's updater on the Docker host, behind the Update button. docker.sh writes it beside compose.yaml and
-# systemd runs it when the app puts a file into update/ask. It takes no orders from that file: it installs the
-# newest release signed with a key this version trusts, after a backup, and goes back if the new one doesn't
-# start. No container can use Docker. docs/UPDATES.md.
+# Blypso's updater on the Docker host, behind the Update and Restore buttons. docker.sh writes it beside
+# compose.yaml and systemd runs it when the app puts a file into update/ask. An update takes no orders from
+# that file: it installs the newest release signed with a key this version trusts, after a backup, and goes
+# back if the new one doesn't start. A restore takes a backup's name and key from it, and nothing else. No
+# container can use Docker. docs/UPDATES.md.
 
 main() {
     set -u
@@ -298,6 +299,12 @@ main() {
     if [ -d "$JOURNAL" ]; then
         go_back installing 'The update was cut off.'
     fi
+    if [ -e update/restoring ]; then
+        restore_cut_off
+    fi
+    if [ -e update/ask/restore ] || [ -L update/ask/restore ]; then
+        restore
+    fi
     if [ -e "$ASK" ] || [ -L "$ASK" ]; then
         rm -rf "$ASK" update/ask/download
         update
@@ -309,6 +316,63 @@ main() {
 
 setting() { sed -n "s/^$1=//p" .env | tail -n 1; }
 compose() { docker compose -p blypso "$@" </dev/null; }
+
+# $1 state, $2 backup, $3 why, for the page.
+tell_restore() {
+    why=$(printf '%s' "${3:-}" | tr -d '"\\' | tr '\n\t' '  ' | tail -c 500)
+    printf '{"state": "%s", "name": "%s", "message": "%s"}\n' "$1" "$2" "$why" > update/status/restore.json.new
+    chmod 644 update/status/restore.json.new
+    mv update/status/restore.json.new update/status/restore.json
+}
+
+# The app's request: a backup's name, then the backup key of the server it came from, or an empty line. The
+# app is not trusted with more than that: the file is taken out of its folder before it is looked at, both
+# lines may only hold the letters such a name and key have, and the key goes to the restore on its input.
+restore() {
+    rm -rf update/restore.ask
+    mv update/ask/restore update/restore.ask 2>/dev/null || { rm -rf update/ask/restore; return; }
+    if [ -L update/restore.ask ] || [ ! -f update/restore.ask ]; then
+        rm -rf update/restore.ask
+        return
+    fi
+    target=$(head -c 300 update/restore.ask | sed -n 1p)
+    key=$(head -c 300 update/restore.ask | sed -n 2p)
+    rm -f update/restore.ask
+    name=${target#upload/}
+    case $name in db_backup_*) ;; *) return ;; esac
+    case ${name#db_backup_} in ''|*[!0-9_-]*) return ;; esac
+    case $key in *[!A-Z0-9-]*) return ;; esac
+    [ "$target" = "$name" ] || target=/data/db-uploads/$name
+
+    : > update/restoring
+    tell_restore restoring "$name"
+    code=0
+    if compose stop web gateway app >update/restore.log 2>&1; then
+        said=$(printf '%s\n' "$key" | docker compose -p blypso run --rm -T admin db_backup.py --restore "$target" --yes --message 2>update/restore.log) || code=$?
+    else
+        code=1 said='Blypso did not stop. Nothing was changed.'
+    fi
+    key=''
+    if ! compose up -d --wait --remove-orphans >>update/restore.log 2>&1; then
+        tell_restore failed "$name" 'Blypso did not start again. On the server: docker compose logs'
+    elif [ "$code" != 0 ]; then
+        printf '%s\n' "$said" >&2
+        tell_restore failed "$name" "${said:-Nothing was changed.}"
+    else
+        tell_restore 'done' "$name"
+    fi
+    rm -f update/restoring
+}
+
+# The host stopped in the middle: the data of before takes its place again, if the restore had not finished.
+restore_cut_off() {
+    compose stop web gateway app >/dev/null 2>&1
+    compose up -d --wait database >/dev/null 2>&1
+    compose run --rm -T admin db_backup.py --undo >update/restore.log 2>&1 || true
+    compose up -d --wait --remove-orphans >>update/restore.log 2>&1 || return 0      # tried again next time
+    tell_restore failed '' 'The restore was cut off. Look at the settings, then restore again if needed.'
+    rm -f update/restoring
+}
 
 # $1 state, $2 version, $3 where it failed, $4 why. The texts are ours and Blypso's, made safe for JSON.
 tell() {
@@ -434,7 +498,7 @@ keep() {
     [ -z "$value" ] || printf '%s=%s\n' "$1" "$value"
 }
 
-# The updater behind the Update button: a systemd unit that sees the file the app puts into update/ask.
+# The updater behind the Update and Restore buttons: a systemd unit that sees the file the app puts into update/ask.
 # Sets the settings the app needs for it, or leaves them empty, and then Blypso shows the command instead.
 set_up_updater() {
     BLYPSO_UPDATE_ASK='' BLYPSO_UPDATE_STATUS='' BLYPSO_ASK_FOLDER='' BLYPSO_STATUS_FOLDER=''
@@ -459,10 +523,12 @@ set_up_updater() {
         "ExecStart=/bin/sh $DIR/updater.sh $DIR" 'TimeoutStartSec=infinity' '[Install]' "WantedBy=$wanted" \
         > "$units/blypso-docker-update.service" || return 0
     printf '%s\n' '[Unit]' 'Description=Blypso update, asked for by the app' '[Path]' "PathExists=$DIR/update/ask/install" \
-        "PathExists=$DIR/update/ask/download" '[Install]' "WantedBy=$wanted" > "$units/blypso-docker-update.path" || return 0
+        "PathExists=$DIR/update/ask/download" \
+        "PathExists=$DIR/update/ask/restore" '[Install]' "WantedBy=$wanted" > "$units/blypso-docker-update.path" || return 0
     chmod 644 "$units/blypso-docker-update.service" "$units/blypso-docker-update.path"
     systemctl $scope daemon-reload && systemctl $scope enable blypso-docker-update.service >/dev/null 2>&1 &&
-        systemctl $scope enable --now blypso-docker-update.path >/dev/null 2>&1 || return 0
+        systemctl $scope enable --now blypso-docker-update.path >/dev/null 2>&1 &&
+        systemctl $scope restart blypso-docker-update.path >/dev/null 2>&1 || return 0      # it may watch more than before
     BLYPSO_UPDATE_ASK=/update/ask BLYPSO_UPDATE_STATUS=/update/status/run.json
     BLYPSO_ASK_FOLDER=./update/ask BLYPSO_STATUS_FOLDER=./update/status
 }
